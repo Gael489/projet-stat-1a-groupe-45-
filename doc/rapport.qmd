@@ -1,0 +1,67 @@
+---
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 1.5cm
+      y: 2.0cm
+    section-numbering: 1.1.a
+    mainfont: "Libertinus Serif"
+    fontsize: 11pt
+execute:
+  message: false
+  echo: false
+  warning: false  
+---
+
+```{r}
+#| label: librairies-and-load
+
+source("../src/01_initialisation.R")
+source("../src/02_import.R")
+source("../src/03_nettoyage.R")
+```
+
+```{=typst}
+#import "model.typ": project_template
+
+#show: body => project_template(
+  title: [Créer un rapport de projet\ avec Quarto et Typst],
+  team: [Équipe 8],
+  authors: ([Jean-Guy Badiane], [Serena Williams], [François Pignon], [Anne Hathaway]),
+  tutor: [Philippe Lucas],
+  project: [Projet Statistique de 1ère année - Année 2026-2027],
+  body
+)
+```
+
+## Introduction {.unnumbered}
+
+Chaque semaine, des millions de Français tentent leur chance au Loto, malgré une probabilité infime de décrocher le jackpot :
+
+$$P(\text{jackpot}) = \frac{1}{\binom{49}{5}\times 10} \approx \frac{1}{19\,068\,840}$$
+
+D'un point de vue financier, le jeu présente une espérance de gain négative. Pourquoi joue-t-on alors ? La *Prospect Theory* de Kahneman et Tversky apporte un élément de réponse : les individus ont tendance à **surestimer les événements très peu probables**. La perspective de devenir millionnaire prend ainsi une importance disproportionnée par rapport à la probabilité réelle de gagner.
+
+Au-delà de l'argent, jouer permet aussi de rêver, de se divertir et de partager un moment d'espoir. Mais que nous disent réellement les probabilités et les données sur ce jeu ? C'est ce que nous allons explorer.
+
+## Partie 1
+
+```{r}
+loto |>
+  ggplot(aes(x = rapport_du_rang1)) +
+  geom_histogram(
+    bins = 20,
+    fill = "steelblue",
+    color = "white"
+  ) +
+  scale_x_continuous(
+    labels = scales::label_number(big.mark = " ", decimal.mark = ",")
+  ) +
+  labs(
+    title = "Distribution des gains au rang 1",
+    x = "Gain au rang 1 (€)",
+    y = "Nombre de tirages"
+  ) +
+  theme_minimal()
+```
